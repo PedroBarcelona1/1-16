@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot IA</title>
+</head>
+<body>
+    <h1>Chatbot con IA (Simulado)</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="prompt">Escribe tu pregunta:</label><br>
+        <input type="text" id="prompt" name="prompt" value="{{ prompt }}" required>
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if response %}
+        <h2>Respuesta de la IA:</h2>
+        <p>{{ response }}</p>
+    {% endif %}
+</body>
+</html>

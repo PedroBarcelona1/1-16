@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>App Home</title>
+    <!-- Aquí se carga tu CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <div class="container">
+    <h1 class="title">Bienvenido a la App</h1>
+
+    <div class="buttons">
+        <!-- Usando tu namespace app:products_list -->
+        <a href="{% url 'app:products_list' %}" class="btn btn-primary">Ver productos</a>
+        <a href="/games/" class="btn btn-secondary">Jugar al Tic Tac Toe</a>
+        <a href="/users/logout/" class="btn btn-danger">Cerrar sesión</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Partidas</title>
+</head>
+<body>
+<h1>Partidas Activas</h1>
+
+<ul>
+    {% for game in games %}
+        <li>
+            <a href="{% url 'games:game_view' room_name=game.room_name %}">
+                {{ game.room_name }} - Owner: {{ game.owner.username }}
+            </a>
+            {% if game.owner == user %}
+                | <a href="{% url 'games:delete_game' room_name=game.room_name %}">Eliminar</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No hay partidas activas</li>
+    {% endfor %}
+</ul>
+
+<br>
+<a href="{% url 'games:create_game' %}">Crear nueva partida</a>
+</body>
+</html>

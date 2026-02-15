@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Sección Hero / Portada -->
+<section class="hero" style="padding: 40px; text-align:center; background-color:#f0f0f0;">
+    <h1 style="font-size: 48px; color:#1e90ff; margin-bottom: 20px;">Bienvenido a la App</h1>
+    <p style="font-size: 18px; color:#555; margin-bottom: 30px;">
+        Explora productos, diviértete con nuestros juegos y disfruta de la experiencia.
+    </p>
+    <img src="{% static 'image/paisaje1.jpg' %}" alt="Foto" style="max-width: 600px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+</section>
+<!-- Footer -->
+<section style="padding:20px; text-align:center; background-color:#f0f0f0; color:#555;">
+    <p>© 2026 Mi App. Todos los derechos reservados.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-10">
+    <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">Productos</h1>
+
+    <form action="{% url 'app:products_list' %}" method="post" enctype="multipart/form-data" class="border border-gray-300 rounded-lg p-5 bg-gray-50 mb-10">
+        {% csrf_token %}
+        <div class="space-y-3">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="mt-4 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-md">
+            Publicar producto
+        </button>
+    </form>
+
+    {% if product_list %}
+        <ul class="space-y-4">
+            {% for p in product_list %}
+            <li class="border border-gray-300 rounded-lg p-4 bg-white">
+                <h2 class="text-lg font-semibold text-gray-800">{{ p.name }}</h2>
+                <p>Precio: <span class="font-medium">{{ p.price }} €</span></p>
+                <p>{{ p.description }}</p>
+                <p>Categoría: {{ p.get_category_display }}</p>
+                <p>{{ p.user.username }}</p>
+                <p>{{ p.date_published|date:"d/m/Y H:i" }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-center text-gray-500">No hay productos publicados aún.</p>
+    {% endif %}
+</div>
+{% endblock %}

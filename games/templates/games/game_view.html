@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego: {{ game.room_name }}</title>
+    <style>
+        table { border-collapse: collapse; margin-top: 20px; }
+        td {
+            width: 60px; height: 60px; text-align: center;
+            vertical-align: middle; border: 1px solid black;
+            font-size: 36px; cursor: pointer;
+        }
+        td:hover { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Juego: {{ game.room_name }}</h1>
+    <p>Jugador 1: {{ game.owner.username }}</p>
+    <p>Jugador 2: {% if game.player2 %}{{ game.player2.username }}{% else %}Esperando jugador{% endif %}</p>
+    <p>Estado: {{ game.state }}</p>
+
+    <table id="board">
+        {% for row in board_rows %}
+        <tr>
+            {% for cell in row %}
+            <td>{{ cell }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'games:game_list' %}">Volver a lista de partidas</a>
+
+    <script>
+        const roomId = "{{ room_id }}";
+        const table = document.getElementById('board');
+        const ws = new WebSocket(`ws://${window.location.host}/ws/game/${roomId}/`);
+
+        table.addEventListener('click', function(e) {
+            const cell = e.target;
+            if (cell.tagName === 'TD' && cell.textContent === '') {
+                const index = Array.from(table.getElementsByTagName('td')).indexOf(cell);
+                ws.send(JSON.stringify({ square: index }));
+            }
+        });
+
+        ws.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            const cells = table.getElementsByTagName('td');
+            data.board.forEach((val, i) => { cells[i].textContent = val; });
+        }
+    </script>
+</body>
+</html>

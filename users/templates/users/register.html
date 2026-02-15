@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Form</title>
+</head>
+<body>
+    <h1>Register form!</h1>
+
+    <form action="{% url 'users:register' %}" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Submit form!</button>
+    </form>
+</body>
+</html>
